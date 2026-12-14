@@ -27,6 +27,23 @@ jobs:
         run: python scripts/create_icon.py
       - name: Build executable
         run: pyinstaller --noconfirm --clean SMSCampaignSegmenter.spec
+      - name: Smoke-test Windows executable
+        shell: pwsh
+        run: |
+          $env:QT_QPA_PLATFORM = 'offscreen'
+          $env:SMS_SEGMENTER_DATA_DIR = Join-Path $env:RUNNER_TEMP 'sms-segmenter-smoke'
+          $exe = (Resolve-Path 'dist/SmsCampaignSegmenter.exe').Path
+          $p = Start-Process -FilePath $exe -PassThru
+          try {
+            Start-Sleep -Seconds 15
+            $p.Refresh()
+            if ($p.HasExited) { throw "Packaged executable exited during startup: $($p.ExitCode)" }
+            if (-not (Get-ChildItem $env:SMS_SEGMENTER_DATA_DIR -Recurse -File -Filter '*.sqlite3')) {
+              throw "Application did not initialize its local database"
+            }
+          } finally {
+            if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force }
+          }
       - name: Package release
         shell: pwsh
         run: |
