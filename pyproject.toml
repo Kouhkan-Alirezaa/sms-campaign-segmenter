@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sms-campaign-segmenter"
+version = "1.0.0"
+description = "Portable Windows desktop application for SMS campaign segmentation and de-duplication"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "PySide6>=6.8,<7",
+  "openpyxl>=3.1.5,<4",
+]
+
+[project.optional-dependencies]
+build = ["pyinstaller>=6.12,<7"]
+
+[project.scripts]
+sms-segmenter = "sms_segmenter.app:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sms_segmenter = ["ui/*.qss"]
+
