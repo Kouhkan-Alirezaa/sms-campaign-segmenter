@@ -1,5 +1,17 @@
 # سامانه سگمنت و آماده‌سازی فایل‌های پیامکی
 
+Prepare non-overlapping SMS audience lists on Windows. The app removes duplicates, filters previously contacted recipients, and assigns overlaps to the higher-priority campaign.
+
+### Example (synthetic contact IDs)
+
+| Input | Contacts |
+| --- | --- |
+| High-priority campaign | A, B, B, C |
+| Low-priority campaign | A, D |
+| Previously contacted | C |
+
+**Output:** High priority retains **A, B**; low priority retains **D**. The second B is dropped as a duplicate, A goes to the higher-priority campaign, and C is excluded as previously contacted. See the [synthetic sample files](sample_data/).
+
 نسخه ۱.۰ یک برنامه دسکتاپ فارسی و راست‌به‌چپ برای Windows 10/11 است که بدون Docker، سرور و دسترسی Administrator اجرا می‌شود. خروجی انتشار، یک فایل Self-contained با نام `SmsCampaignSegmenter.exe` است؛ Python و کتابخانه‌ها داخل آن بسته‌بندی می‌شوند.
 
 ## قابلیت‌های پیاده‌سازی‌شده
